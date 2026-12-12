@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="INVEST-001-bond-text-columns" author="d.v.kornilovich">
+        <modifyDataType tableName="bond" columnName="ticker" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="uid" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="isin" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="name" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="sector" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="currency" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="risk_level" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="created_by" newDataType="text"/>
+        <modifyDataType tableName="bond" columnName="updated_by" newDataType="text"/>
+    </changeSet>
+</databaseChangeLog>
