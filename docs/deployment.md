@@ -10,7 +10,7 @@
 | ---------------------------------- | ----------------------------------------------------------------------------------- |
 | `config/application.yml`           | шаблон конфигурации в git, Spring читает его из `./config` рабочей директории. Значения вида `$TOKEN`, `$DB_HOST` - заглушки, их нужно переопределить |
 | `local_config/application-test.yml`| локальные настройки с токеном и БД, в git не попадает. Подключается в run configuration, например `--spring.config.additional-location=file:./local_config/ --spring.profiles.active=test` |
-| `.env`                             | переменные для локального Postgres в docker (шаблон - `.env.example`), в git не попадает |
+| `.env`                             | переменные для локального Postgres в docker (шаблон - `.env.example`), в git не попадает (проверяет CI, см. «Секреты») |
 
 Что обязательно задать: `invest.connector.token` (токен T-Invest API), `spring.datasource.hikari.*`
 (jdbc-url, username, password, `connection-init-sql: SET search_path TO <схема>`), `spring.liquibase.*`
@@ -149,8 +149,23 @@ invest-api и выкатывает его. Профиль `k8s` для стен�
 
 Деплой из CI не делается.
 
+`.github/workflows/secret-scan.yml` - на каждый push и pull request: gitleaks по файлам репозитория и запрет
+отслеживаемого `.env` (см. «Секреты»).
+
 > Сейчас job образа сломан: `Dockerfile` в корне репозитория удалён в коммите `856eb1d`, а `docker/build-push-action`
 > собирает с `context: .`. Рабочий Dockerfile для стенда - `invest-deploy/docker/java.Dockerfile`.
+
+## Секреты
+
+- Пароли и ключи - только в секретах GitHub, Kubernetes (`k8s/secret.yaml`, в git не попадает) и локальном `.env`
+  (в git не попадает, шаблон - `.env.example`).
+- Проверка в CI: `secret-scan.yml` запускает gitleaks (образ `zricethezav/gitleaks:v8.28.0`) с правилами по умолчанию
+  и исключениями из `.gitleaks.toml` (тесты, шаблоны `.env.example`, публичные корневые сертификаты), а также
+  останавливает сборку, если `.env` отслеживается git. Красная проверка - секрет попал в git: убрать его из
+  репозитория и сменить сам секрет.
+- 21.11.2026: `.env` был в git с коммита `856eb1d` (репозиторий публичный), теперь не отслеживается. Логин и пароль
+  администратора локальной Postgres из него опубликованы (тот же пароль был и в smart-factoring-backend) - их нужно
+  сменить везде, где они используются. Историю git не переписываем: опубликованный пароль это не отзывает.
 
 ## Kubernetes (удалённый кластер)
 
