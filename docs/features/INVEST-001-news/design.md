@@ -9,7 +9,7 @@
 | ЦБ, ключевая ставка | `POST https://www.cbr.ru/DailyInfoWebServ/DailyInfo.asmx`, SOAPAction `KeyRateXML` | ставка по рабочим дням |
 | Мосбиржа, новости | `GET https://iss.moex.com/iss/sitenews.json?start=` | по 50, новые первыми; текст - `/iss/sitenews/{id}.json` |
 | Мосбиржа, эмитенты | `GET https://iss.moex.com/iss/securities.json?engine=stock&market=bonds&is_trading=1&start=` | по 100, `emitent_id`, `emitent_title`, `emitent_inn`; ~3200 выпусков |
-| АКРА | `GET https://www.acra-ratings.ru/press-releases/` | HTML: `.documents-row` - `.item__emit` (эмитент), `a.item__title`, `[data-type=date]` «5 ноя 2026»; сертификат Минцифры |
+| АКРА | `GET https://www.acra-ratings.ru/press-releases/` | HTML: `.documents-row` - `.item__emit` (эмитент), `a.item__title`, `[data-type=date]` «5 ноя 2026»; промежуточный сертификат GlobalSign в `cacerts` Java-образа |
 | НКР | `GET https://ratings.ru/ratings/press-releases/` | HTML: таблица всех релизов с 2019 года, новые сверху; `a.blue-link`, дата «23.07.2026» в строке |
 | Эксперт РА | `https://raexpert.ru/releases/` | список подгружается скриптом - не используем |
 | НРА | `https://www.ra-national.ru/` | списка релизов нет - не используем |

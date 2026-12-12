@@ -347,5 +347,5 @@ Telegram не теряет уведомления: они ждут и повто
 на публичные страницы сайта (`site-url`). Правила - в [business-rules.md](business-rules.md#публичный-telegram-канал),
 устройство - в [INVEST-001-telegram-channel](features/INVEST-001-telegram-channel/design.md).
 
-Сертификаты invest-public-api.tinkoff.ru и acra-ratings.ru подписаны корневым сертификатом Минцифры - его нужно добавить в truststore JVM
+Для invest-public-api.tinkoff.ru нужен корневой сертификат Минцифры в truststore JVM
 (в образе это делает Dockerfile, см. [deployment.md](deployment.md)).
